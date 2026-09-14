@@ -1,0 +1,13 @@
+#!/bin/sh
+# Export and validate the OpenVSP analysis STL.
+set -eu
+
+project_root=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
+openvsp_root=${OPENVSP_ROOT:-"$project_root/.tools/OpenVSP-3.51.1-MacOS"}
+python_path=${OPENVSP_PYTHON:-"$project_root/.venv-vsp/bin/python"}
+
+PYTHONPATH="$openvsp_root/python/openvsp:$openvsp_root/python/degen_geom:$openvsp_root/python/utilities:$openvsp_root/python/vsp_airfoils:$project_root/src" \
+  "$python_path" -m rfd.openvsp_stl "$@"
+
+mesh_output=$3
+PYTHONPATH="$project_root/src" "$project_root/.venv/bin/python" -m rfd.validate_mesh_cli "$mesh_output" "$2"

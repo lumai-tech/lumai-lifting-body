@@ -1,0 +1,6 @@
+#!/bin/sh
+# Propagate nominal and deterministic illustrative corridor trajectories.
+set -eu
+
+project_root=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
+PYTHONPATH="$project_root/src" "$project_root/.venv/bin/python" -m rfd.mission_cli run "$@"

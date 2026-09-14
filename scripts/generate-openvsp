@@ -1,0 +1,21 @@
+#!/bin/sh
+# Generate the analytic OpenVSP geometry model.
+set -eu
+
+if [ "$#" -ne 2 ]; then
+  echo "usage: scripts/generate-openvsp CONFIG.json OUTPUT.vsp3" >&2
+  exit 2
+fi
+
+project_root=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
+vsp_root=${OPENVSP_ROOT:-"$project_root/.tools/OpenVSP-3.51.1-MacOS"}
+vsp_python=${OPENVSP_PYTHON:-"$project_root/.venv-vsp/bin/python"}
+vsp_packages="$vsp_root/python"
+
+if [ ! -x "$vsp_python" ] || [ ! -d "$vsp_packages/openvsp" ]; then
+  echo "OpenVSP is not configured. Set OPENVSP_ROOT and OPENVSP_PYTHON." >&2
+  exit 1
+fi
+
+export PYTHONPATH="$vsp_packages/openvsp:$vsp_packages/degen_geom:$vsp_packages/utilities:$vsp_packages/vsp_airfoils:$project_root/src${PYTHONPATH:+:$PYTHONPATH}"
+exec "$vsp_python" -m rfd.openvsp "$1" "$2"

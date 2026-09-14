@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "altitudes_m": [30000, 40000, 50000, 60000, 70000, 80000, 90000],
+  "mach": [3, 4, 5, 8, 12, 16, 20, 24, 28],
+  "angle_of_attack_deg": [10, 15, 20, 25, 30],
+  "wall_temperature_k": 1000
+}

@@ -1,0 +1,18 @@
+# macOS
+.DS_Store
+
+# Environments created by scripts/setup
+.venv/
+.venv-vsp/
+
+# Third-party tooling (OpenVSP installation)
+.tools/
+
+# Generated artifacts: notebook drafts, OpenVSP exports, meshes, entry results
+build/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.ipynb_checkpoints/

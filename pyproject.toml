@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools==80.9.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rfd-engineering"
+version = "0.1.0"
+description = "Analytic geometry generator for OpenVSP"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.optional-dependencies]
+notebook = [
+  "ipykernel==7.3.0",
+  "ipywidgets==8.1.8",
+  "jupyterlab==4.6.2",
+  "plotly>=6,<7",
+]
+mission = [
+  "numpy>=2,<3",
+  "scipy>=1.14,<2",
+  "trimesh>=4.4,<5",
+  "rtree>=1.3,<2",
+  "plotly>=6,<7",
+  "jupyterlab==4.6.2",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]

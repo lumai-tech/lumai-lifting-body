@@ -1,0 +1,16 @@
+#!/bin/sh
+# Open the geometry notebook from the prepared local environment.
+set -eu
+
+project_root=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
+venv_python="$project_root/.venv/bin/python"
+
+cd "$project_root"
+
+if ! "$venv_python" -c 'import ipykernel, ipywidgets, jupyterlab' >/dev/null 2>&1; then
+  echo "Notebook environment is not ready. Run scripts/setup first." >&2
+  exit 1
+fi
+
+exec env PYTHONPATH="$project_root/src${PYTHONPATH:+:$PYTHONPATH}" \
+  "$venv_python" -m jupyterlab "$project_root/notebooks/geometry_workbench.ipynb"

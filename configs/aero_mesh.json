@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "openvsp": {
+    "tess_u": 16,
+    "tess_w": 17,
+    "section_tess_u": 6
+  },
+  "validation": {
+    "merge_tolerance_fraction": 1e-7,
+    "degenerate_area_fraction": 1e-10
+  },
+  "refinement": {
+    "max_panel_area_m2": 0.001,
+    "max_faces": 150000,
+    "max_iterations": 8
+  },
+  "visibility": {
+    "epsilon_fraction": 1e-5
+  },
+  "curvature": {
+    "neighbour_rings": 2,
+    "minimum_radius_m": 0.01,
+    "maximum_radius_m": 2.0,
+    "mesh_ball_edge_multiple": 4.0
+  }
+}

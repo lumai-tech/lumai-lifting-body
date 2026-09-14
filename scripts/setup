@@ -1,0 +1,16 @@
+#!/bin/sh
+# Create the local Python environment and install notebook dependencies.
+set -eu
+
+project_root=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
+venv_python="$project_root/.venv/bin/python"
+bootstrap_python=${PYTHON:-python3}
+
+cd "$project_root"
+
+if [ ! -x "$venv_python" ]; then
+  "$bootstrap_python" -m venv "$project_root/.venv"
+fi
+
+"$venv_python" -m pip install '.[notebook,mission]'
+"$venv_python" -m ipykernel install --sys-prefix --name geometry --display-name "Lifting Body"

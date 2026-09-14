@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "vehicle": {
+    "mass_kg": 120,
+    "reference_area_m2": 0.78,
+    "reference_length_m": 1.2,
+    "centre_of_gravity_m": [0.72, 0, 0],
+    "moment_reference_m": [0.72, 0, 0],
+    "nose_radius_m": 0.12
+  },
+  "initial": {
+    "altitude_m": 80000,
+    "velocity_m_s": 7500,
+    "flight_path_angle_deg": -1.5,
+    "latitude_deg": 0,
+    "longitude_deg": 0
+  },
+  "guidance": {
+    "angle_of_attack_deg": 20,
+    "bank_angle_deg": 0
+  },
+  "terminal": {
+    "mach": 3,
+    "altitude_m": 10000,
+    "velocity_m_s": 500,
+    "maximum_time_s": 2000,
+    "skip_margin_m": 5000
+  },
+  "constraints": {
+    "dynamic_pressure_pa": 50000,
+    "load_factor_g": 5,
+    "heat_flux_w_m2": 2000000,
+    "hard_terminate": false
+  },
+  "corridor": {
+    "velocity_m_s": [7300, 7500, 7700],
+    "flight_path_angle_deg": [-2, -1.5, -1],
+    "angle_of_attack_deg": [15, 20, 25],
+    "mass_scale": [1],
+    "aerodynamic_scale": [1],
+    "heating_scale": [1]
+  }
+}
