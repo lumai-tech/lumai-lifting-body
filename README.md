@@ -90,10 +90,6 @@ mesh:
 nominal trajectory and deterministic corridor, and renders the standard
 trajectory and ground-track figures. It does not run OpenVSP.
 
-[`FINDINGS.md`](FINDINGS.md) records what the analysis path has been verified
-to do, what it is measured not to do, and the open questions — including the
-evidence behind each boundary below.
-
 ### Method boundaries
 
 - Mach 5 and above: pressure-only Modified Newtonian panel integration.
