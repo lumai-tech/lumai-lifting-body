@@ -100,41 +100,9 @@ trajectory and ground-track figures. It does not run OpenVSP.
   certification evidence are outside this implementation.
 - KRD/Lees local heating and Sutton–Graves are engineering proxies, not TPS
   design loads.
-- A third-party STL that fails the acceptance gate only because of stray
-  geometry can be analysed with `--largest-component` on
-  `scripts/build-entry-database`. It keeps the largest connected shell, drops
-  the rest, and records every dropped shell in `mesh_source`. It never repairs:
-  no vertex moves and no gap is bridged. A dropped shell holding more than 0.1%
-  of surface area or any meaningful volume is a second body rather than stray
-  geometry, and the command fails instead of discarding it — multi-body
-  analysis is unsupported. A result produced this way is a result for the
-  selected shell, not for the file as supplied, and `mesh_source` says so.
-- An STL with no exporter behind it (a third-party mesh, recognised by having no
-  `*.report.json`) falls back to curvature estimated from the triangles, and the
-  database records `radius_source: mesh_meyer`. That fallback is sound for
-  aerodynamic coefficients, which do not depend on curvature at all, and should
-  not be relied on for heating: it recovers a sphere or a cylinder to within 5%,
-  but on a body whose radii span two orders of magnitude it returns sharp
-  features too blunt and flat regions too sharp, under-predicting integrated
-  heating by roughly a quarter. Increasing mesh density does not fix this. Read
-  `radius_conditioning.resolvability` before trusting a fallback heat load.
 - Local curvature comes from the analytic surface, written by the export step
   as `body.curvature.npz` beside the STL, rather than from a quadratic fit to
-  the triangles. The fit measured the tessellation instead of the shape:
-  subdividing the mesh, which changes neither area nor volume, moved the fitted
-  radius by 48-81%. The database step consumes the sidecar and still needs no
-  OpenVSP installation.
-- Panels are withdrawn from stagnation heating only where both principal
-  curvatures bend inward (a pocket). This body is 90% saddle-shaped, so an
-  earlier test on the dominant curvature alone flattened roughly half of it and
-  under-predicted heating; the reference geometry contains no pocket at all.
-- Local heating scales as radius^-0.5, so `peak_heat_flux_w_m2` is governed by
-  the curvature conditioning limits rather than by the shape: sweeping
-  `minimum_radius_m` from 0.005 m to 0.1 m moves the peak by a factor of 3.5
-  while the integrated heat rate moves 12%. Treat the peak as a diagnostic and
-  the integral as the comparable quantity. Both the database metadata
-  (`radius_conditioning`) and the entry report record what the conditioning did,
-  and a peak that lands on a clamped radius is flagged as such.
+  the triangles.
 
 The FOSTRAD-derived decomposition and licensing notice is in
 [`NOTICE.md`](NOTICE.md).
